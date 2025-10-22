@@ -40,39 +40,6 @@
 
 ## Запуск программы
 
-### Через Docker образ
-1. Установите Docker
-2. Выполните команды:
-
-```bash
-# Скачиваем образ
-docker pull registry.miem.hse.ru/kg25-26/daavagian:latest
-
-# Запускаем контейнер
-docker run -d -p 5000:5000 \
-  --name stream-bg \
-  registry.miem.hse.ru/kg25-26/daavagian:latest
-
-# Проверяем логи
-docker logs -f stream-bg
-```
-
-Веб-приложение будет доступно по адресу: http://localhost:5000
-
-### Основные команды
-```bash
-# Сборка образа
-docker build -t kg .
-
-# Запуск контейнера (исправлено - добавлены переменные окружения)
-docker run -p 5000:5000 -e FLASK_ENV=production -e PORT=5000 kg
-
-# Запуск с сборкой
-docker-compose up --build
-
-# Остановка и удаление контейнеров, сетей
-docker-compose down
-```
 
 ### Через Python
 
@@ -89,7 +56,3 @@ pip install install -r requirements.txt
 python app.py
 ```
 
-## Использованные генеративные инструменты
-
-При разработке проекта использовалась ИИ модель Deep Seek для создания web интерфейса и для помощи в создании алгоритма сравнения фотографий
-UPD: ИИ модель Deep Seek использовалась для исправления ошибок после пред-проверки
