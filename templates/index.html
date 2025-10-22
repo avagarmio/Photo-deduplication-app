@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Фотоархив: Поиск дубликатов</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔍 Фотоархив: Поиск дубликатов</h1>
+        </header>
+
+        <div class="main-content">
+            <!-- Левая панель: настройки сканирования -->
+            <div class="settings-panel">
+                <h2>Настройки сканирования</h2>
+
+                <div class="form-group">
+                    <label>Выберите папки для сканирования:</label>
+                    <div class="folder-selector">
+                        <div style="display:flex; gap:8px;">
+                            <button type="button" id="browsePrimaryBtn">Выбрать основную папку</button>
+                            <button type="button" id="browseAddBtn">Добавить дополнительную папку</button>
+                        </div>
+                        <div style="margin-top:12px;">
+                            <div><strong>Основная папка:</strong></div>
+                            <div id="selectedPrimary" class="selected-primary"></div>
+                        </div>
+                        <div style="margin-top:10px;">
+                            <div><strong>Дополнительные папки:</strong></div>
+                            <div id="selectedFolders" class="selected-folders"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Режим работы:</label>
+                    <select id="modeSelect">
+                        <option value="1">Точные копии (байт-в-байт)</option>
+                        <option value="2">Дубли по содержанию (RAW ↔ JPEG)</option>
+                        <option value="3">Схожие кадры (серийная съемка)</option>
+                    </select>
+                </div>
+
+                <div class="form-group" id="methodGroup" style="display: none;">
+                    <label>Метод сравнения:</label>
+                    <select id="methodSelect">
+                        <option value="dhash">dHash (менее надежный)</option>
+                        <option value="phash">pHash (менее надежный)</option>
+                        <option value="ahash">aHash (менее надежный)</option>
+                        <option value="histogram">Гистограмма</option>
+                        <option value="simm">Структурное сравнение (SSIM)</option>
+                        <option value="combined" selected>Комбинированный метод</option>
+                    </select>
+                </div>
+
+                <button id="scanBtn" class="btn-primary">Начать сканирование</button>
+
+                <div id="progressSection" class="progress-section" style="display: none;">
+                    <div class="progress-info">
+                        <span id="progressStatus">Подготовка...</span>
+                        <span id="progressText">0/0</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div id="progressBar" class="progress-bar-fill"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Правая панель: результаты -->
+            <div class="results-panel">
+                <h2>Результаты</h2>
+                <div id="resultsContainer" class="results-container">
+                    <div class="empty-state">
+                        <p>Запустите сканирование для поиска дубликатов</p>
+                    </div>
+                </div>
+
+                <div id="exportSection" class="export-section" style="display: none;">
+                    <h3>Экспорт результатов</h3>
+                    <div class="export-buttons">
+                        <button id="exportCsvBtn" class="btn-secondary">Экспорт в CSV</button>
+                        <button id="exportScriptBtn" class="btn-secondary">Скрипт удаления</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Модальное окно проводника -->
+        <div id="fileBrowserModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Выберите папку</h3>
+                    <span class="close">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <div class="browser-nav">
+                        <button id="browserBack" class="btn-small">← Назад</button>
+                        <span id="currentPath" class="current-path">/</span>
+                    </div>
+                    <div id="browserContent" class="browser-content">
+                        <!-- Содержимое будет загружено через JavaScript -->
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button id="selectFolderBtn" class="btn-primary">Выбрать папку</button>
+                    <button id="cancelBrowseBtn" class="btn-secondary">Отмена</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
